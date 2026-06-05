@@ -1,0 +1,36 @@
+name: Heart Disease Preprocessing
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  preprocess:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: |
+          pip install pandas
+          pip install scikit-learn
+
+      - name: Run Preprocessing
+        run: |
+          python preprocessing/automate_AdindaMuarriva.py
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: heart-preprocessing
+          path: preprocessing/heart_preprocessing.csv
