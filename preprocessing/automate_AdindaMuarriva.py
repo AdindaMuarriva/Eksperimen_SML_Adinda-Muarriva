@@ -1,10 +1,10 @@
 import pandas as pd
+import os
 
 from sklearn.preprocessing import StandardScaler
 
 
 def preprocess_data(
-        input_path="../heart_raw.csv",
         output_path="heart_preprocessing.csv"
 ):
     """
@@ -12,7 +12,15 @@ def preprocess_data(
     """
 
     print("Membaca dataset...")
-    df = pd.read_csv(input_path)
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+
+    dataset_path = os.path.join(
+        base_dir,
+        "..",
+        "heart_raw.csv"
+    )
+
+    df = pd.read_csv(dataset_path)
 
     print(f"Ukuran awal dataset: {df.shape}")
 
